@@ -125,7 +125,29 @@ Because all games use standard HTML5, CSS3, and Vanilla JavaScript:
 
 ---
 
-## GitHub Repository
+## GitHub Repository & Live Deployment
 
-- **Repository:** `https://github.com/ajayzion2007-crypto/2d-games`
+- **Project Name:** GAMEHUB – TEAM T113
+- **GitHub Repository:** `https://github.com/ajayzion2007-crypto/2d-games`
+- **Live Website:** `https://ajayzion2007-crypto.github.io/2d-games/`
+- **Deployment Branch:** `gh-pages`
+- **Deployment Method:** GitHub Pages – Deploy from a branch (`gh-pages` → `/(root)`)
 - **Team:** TEAM T113
+
+### Updating & Redeploying (`main` → `gh-pages`)
+
+1. Make and test your changes on the `main` branch:
+   ```bash
+   git switch main
+   git add .
+   git commit -m "Describe your update"
+   git push origin main
+   ```
+2. Sync the static deployment branch `gh-pages` from `main` and push:
+   ```bash
+   git switch gh-pages
+   git merge main
+   git push origin gh-pages
+   git switch main
+   ```
+3. Access the published site at `https://ajayzion2007-crypto.github.io/2d-games/`.
