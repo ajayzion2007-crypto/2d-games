@@ -1,4 +1,21 @@
 /* G0397 - Language Bridge Island Theme */
+body.theme-island {
+  --theme-accent: #34d399;
+  --theme-grad: linear-gradient(135deg, #10b981, #059669);
+  --theme-border: rgba(52, 211, 153, 0.4);
+  background: radial-gradient(circle at 25% 15%, #0f3d3e 0%, #0a2538 55%, #05101c 100%);
+}
+
+.island-bg-glow {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 80% 25%, rgba(16, 185, 129, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 20% 75%, rgba(2, 132, 199, 0.1) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .game-id-badge {
   background: rgba(16, 185, 129, 0.18);
   border-color: rgba(16, 185, 129, 0.45);

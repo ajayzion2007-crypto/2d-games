@@ -1,4 +1,21 @@
 /* G0538 - Harpoon Chronograph Sky-Dock Theme */
+body.theme-sky {
+  --theme-accent: #fb7185;
+  --theme-grad: linear-gradient(135deg, #f43f5e, #9333ea);
+  --theme-border: rgba(251, 113, 133, 0.4);
+  background: radial-gradient(circle at 25% 15%, #312e81 0%, #1e1b4b 50%, #090d1e 100%);
+}
+
+.sky-bg-clouds {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 75% 20%, rgba(244, 63, 94, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 20% 75%, rgba(147, 51, 234, 0.1) 0%, transparent 45%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .game-id-badge {
   background: rgba(244, 63, 94, 0.18);
   border-color: rgba(244, 63, 94, 0.45);

@@ -168,11 +168,75 @@
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
 
+  /* ---------- Standalone Welcome <-> Gameplay Shell Helper ---------- */
+  function initStandaloneShell(options) {
+    const welcomePage = document.getElementById('welcomePage');
+    const gameShell = document.getElementById('gameShell');
+    const playBtn = document.getElementById('welcomePlayBtn');
+    const welcomeInstrBtn = document.getElementById('welcomeInstrBtn');
+    const welcomeInstrModal = document.getElementById('welcomeInstrModal');
+    const closeWelcomeInstrBtn = document.getElementById('closeWelcomeInstrBtn');
+    const backToWelcomeBtns = document.querySelectorAll('.back-to-welcome-btn');
+    const welcomeSoundBtn = document.getElementById('welcomeSoundBtn');
+    const gameSoundBtn = document.getElementById('soundBtn');
+
+    if (welcomeSoundBtn && options && options.audio) {
+      bindSoundButton(welcomeSoundBtn, options.audio);
+      welcomeSoundBtn.addEventListener('click', () => {
+        if (gameSoundBtn) {
+          gameSoundBtn.textContent = options.audio.isMuted() ? 'Sound: OFF' : 'Sound: ON';
+        }
+      });
+    }
+
+    if (gameSoundBtn && welcomeSoundBtn && options && options.audio) {
+      gameSoundBtn.addEventListener('click', () => {
+        welcomeSoundBtn.textContent = options.audio.isMuted() ? 'Sound: OFF' : 'Sound: ON';
+      });
+    }
+
+    if (playBtn && welcomePage && gameShell) {
+      playBtn.addEventListener('click', () => {
+        welcomePage.classList.add('hidden');
+        gameShell.classList.remove('hidden');
+        if (options && typeof options.onPlay === 'function') {
+          options.onPlay();
+        }
+      });
+    }
+
+    if (welcomeInstrBtn && welcomeInstrModal) {
+      welcomeInstrBtn.addEventListener('click', () => {
+        if (options && options.audio) options.audio.click();
+        welcomeInstrModal.classList.remove('hidden');
+      });
+    }
+
+    if (closeWelcomeInstrBtn && welcomeInstrModal) {
+      closeWelcomeInstrBtn.addEventListener('click', () => {
+        if (options && options.audio) options.audio.click();
+        welcomeInstrModal.classList.add('hidden');
+      });
+    }
+
+    backToWelcomeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (options && options.audio) options.audio.click();
+        if (gameShell) gameShell.classList.add('hidden');
+        if (welcomePage) welcomePage.classList.remove('hidden');
+        if (options && typeof options.onReturnWelcome === 'function') {
+          options.onReturnWelcome();
+        }
+      });
+    });
+  }
+
   global.GameHub = {
     GameStorage,
     GameAudio,
     bindSoundButton,
     fitCanvasToContainer,
-    formatTime
+    formatTime,
+    initStandaloneShell
   };
 })(window);

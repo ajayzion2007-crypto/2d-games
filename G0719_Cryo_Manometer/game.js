@@ -572,6 +572,23 @@
     state.mode = 'playing';
   });
 
+  window.GameHub.initStandaloneShell({
+    audio,
+    onPlay: () => {
+      audio.click();
+      menuOverlay.classList.add('hidden');
+      pauseOverlay.classList.add('hidden');
+      endOverlay.classList.add('hidden');
+      loadStage(0, false);
+      state.mode = 'playing';
+    },
+    onReturnWelcome: () => {
+      pauseOverlay.classList.add('hidden');
+      endOverlay.classList.add('hidden');
+      state.mode = 'menu';
+    }
+  });
+
   loadStage(0, false);
   requestAnimationFrame(loop);
 })();

@@ -3,13 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G0538 – Harpoon Chronograph | GAMEHUB</title>
+  <title>G0538 – Harpoon Chronograph | Sky-Dock Platformer</title>
   <link rel="icon" type="image/svg+xml" href="../assets/icons/gamehub.svg" />
   <link rel="stylesheet" href="../shared/common.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
-  <div class="game-shell">
+<body class="theme-sky">
+  <div id="welcomePage" class="welcome-page">
+    <div class="sky-bg-clouds" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G0538</span>
+        <span class="welcome-pill">Genre: Platformer</span>
+        <span class="welcome-pill">Difficulty: Hard</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">MASTER THE BEAT. ESCAPE THE SHADOW.</p>
+          <h1 class="welcome-title">HARPOON CHRONOGRAPH</h1>
+          <p class="welcome-desc">
+            Navigate floating sky-whale cloud docks with precision winch-tether grappling. Release cables before tension snaps, synchronize staggered relays to the master chronograph beat, and outrun a trailing shadow hazard that retraces your path after 3 seconds.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Sky-Whale Cloud Docks Preview">
+          <svg viewBox="0 0 360 240">
+            <rect x="25" y="168" width="90" height="14" rx="4" fill="#334155"/>
+            <rect x="25" y="168" width="90" height="4" fill="#f43f5e"/>
+            <rect x="225" y="128" width="110" height="14" rx="4" fill="#334155"/>
+            <rect x="225" y="128" width="110" height="4" fill="#f43f5e"/>
+            <circle cx="170" cy="48" r="10" fill="#fbbf24" stroke="#fff" stroke-width="2"/>
+            <line x1="170" y1="48" x2="128" y2="112" stroke="#fbbf24" stroke-width="2.5"/>
+            <rect x="116" y="106" width="20" height="28" rx="4" fill="#00f0ff" stroke="#fff" stroke-width="2"/>
+            <rect x="52" y="138" width="20" height="28" rx="4" fill="rgba(15,23,42,0.9)" stroke="#f43f5e" stroke-width="2"/>
+            <circle cx="280" cy="100" r="14" fill="rgba(16,185,129,0.3)" stroke="#34d399" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Move with <strong>A / D</strong> and jump with <strong>SPACE</strong>. Press <strong>E</strong> near yellow winch anchors to grapple and swing.<br/>
+            2. Release your winch before tension reaches 100% or the cable snaps!<br/>
+            3. Click nearby relays (or press <strong>F</strong>) when the Master Beat bar is in the green center zone, then reach the Exit.
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <ul class="controls-list">
+            <li><span>Move Left / Right</span><span class="key-cap">A / D</span></li>
+            <li><span>Jump / Winch Release Boost</span><span class="key-cap">SPACE</span></li>
+            <li><span>Attach / Detach Winch</span><span class="key-cap">E</span></li>
+            <li><span>Sync Relay on Beat</span><span class="key-cap">Click / F</span></li>
+            <li><span>Restart Level</span><span class="key-cap">R</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G0538 – Harpoon Chronograph • Team T113 • <a href="https://github.com/ajayzion2007-crypto/2d-games" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>SKY-DOCK FLIGHT BRIEFING</h2>
+        <p>Synchronize every relay in the level, then reach the glowing Exit Gate.</p>
+        <ul class="controls-list">
+          <li><span>Winch Cables</span><span>Press <strong>E</strong> near an anchor to swing. Release before tension hits 100%!</span></li>
+          <li><span>Master Beat</span><span>Stand near a relay and <strong>Click</strong> or press <strong>F</strong> in the green center zone.</span></li>
+          <li><span>Shadow Hazard</span><span>After 3 seconds, a shadow retraces your exact path. Never backtrack into it!</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Ready</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameShell" class="game-shell hidden">
     <header class="game-topbar">
       <div class="game-brand">
         <span class="game-id-badge">G0538</span>
@@ -23,7 +108,7 @@
         <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
         <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
         <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart (R)</button>
-        <a href="../index.html" class="gh-btn gh-btn-sm">Main Menu</a>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
       </div>
     </header>
 
@@ -61,23 +146,14 @@
     <main class="game-stage-wrap">
       <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
 
-      <div id="menuOverlay" class="game-overlay">
+      <div id="menuOverlay" class="game-overlay hidden">
         <div class="overlay-card">
           <h2>HARPOON CHRONOGRAPH</h2>
-          <p>
-            Traverse floating sky-whale cloud docks! Grapple across gaps with winch-tethers, synchronize staggered relays to the master beat, and outrun your 3-second trailing shadow hazard.
-          </p>
-          <ul class="controls-list">
-            <li><span>Move Left / Right</span><span class="key-cap">A / D</span></li>
-            <li><span>Jump</span><span class="key-cap">SPACE</span></li>
-            <li><span>Attach / Detach Winch Tether</span><span class="key-cap">E</span></li>
-            <li><span>Sync Relay on Master Beat</span><span class="key-cap">Mouse Click</span></li>
-            <li><span>Restart Level</span><span class="key-cap">R</span></li>
-          </ul>
+          <p>Traverse floating sky-whale cloud docks!</p>
           <div class="overlay-actions">
             <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Launch Docks</button>
             <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
-            <a href="../index.html" class="gh-btn">Back to Hub</a>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
           </div>
         </div>
       </div>
@@ -104,7 +180,7 @@
           <div class="overlay-actions">
             <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
             <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
-            <button type="button" id="pauseMenuBtn" class="gh-btn">Main Menu</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
           </div>
         </div>
       </div>
@@ -126,7 +202,7 @@
           <div class="overlay-actions">
             <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Dock</button>
             <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
-            <a href="../index.html" class="gh-btn">Main Menu</a>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
           </div>
         </div>
       </div>
@@ -134,6 +210,6 @@
   </div>
 
   <script src="../shared/common.js"></script>
-  <script src="game.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>

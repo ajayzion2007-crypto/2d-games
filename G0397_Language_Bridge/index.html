@@ -3,13 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>G0397 – Language Bridge | GAMEHUB</title>
+  <title>G0397 – Language Bridge | English ↔ Tamil Adventure</title>
   <link rel="icon" type="image/svg+xml" href="../assets/icons/gamehub.svg" />
   <link rel="stylesheet" href="../shared/common.css" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
-<body>
-  <div class="game-shell">
+<body class="theme-island">
+  <div id="welcomePage" class="welcome-page">
+    <div class="island-bg-glow" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G0397</span>
+        <span class="welcome-pill">Genre: Educational</span>
+        <span class="welcome-pill">Difficulty: Easy</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">LEARN WORDS. BUILD BRIDGES.</p>
+          <h1 class="welcome-title">LANGUAGE BRIDGE</h1>
+          <p class="welcome-desc">
+            Embark on an island-hopping English ↔ Tamil vocabulary adventure! Translate common words accurately across 10 themed stages to activate floating bridge planks and guide your explorer across shimmering rivers to the Golden Island.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Language Bridge Island Preview">
+          <svg viewBox="0 0 360 240">
+            <rect x="0" y="165" width="360" height="75" fill="#0284c7" fill-opacity="0.5"/>
+            <rect x="10" y="138" width="75" height="55" rx="12" fill="#065f46"/>
+            <rect x="10" y="138" width="75" height="8" fill="#10b981"/>
+            <rect x="275" y="138" width="75" height="55" rx="12" fill="#065f46"/>
+            <rect x="275" y="138" width="75" height="8" fill="#10b981"/>
+            <rect x="95" y="142" width="50" height="10" rx="4" fill="#f59e0b"/>
+            <rect x="155" y="142" width="50" height="10" rx="4" fill="#f59e0b"/>
+            <rect x="215" y="142" width="50" height="10" rx="4" fill="rgba(148,163,184,0.35)"/>
+            <rect x="95" y="34" width="170" height="64" rx="12" fill="rgba(10,18,36,0.9)" stroke="#34d399" stroke-width="2"/>
+            <text x="180" y="60" text-anchor="middle" fill="#34d399" font-size="11" font-family="Consolas">ENGLISH ↔ TAMIL</text>
+            <text x="180" y="82" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">வணக்கம் • Hello</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Read the source word in English or Tamil on the vocabulary card.<br/>
+            2. Click the matching translation (or press <strong>1–4</strong>) and press <strong>ENTER</strong> to submit.<br/>
+            3. Every correct answer builds a bridge plank and moves your explorer forward!
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <ul class="controls-list">
+            <li><span>Select Translation Option</span><span class="key-cap">Click / 1-4</span></li>
+            <li><span>Submit Selected Answer</span><span class="key-cap">ENTER</span></li>
+            <li><span>Continue to Next Plank</span><span class="key-cap">SPACE</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G0397 – Language Bridge • Team T113 • <a href="https://github.com/ajayzion2007-crypto/2d-games" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>ISLAND GUIDE</h2>
+        <p>Each stage presents 3 vocabulary cards across 10 themed categories.</p>
+        <ul class="controls-list">
+          <li><span>Build the Bridge</span><span>Every correct translation activates a bridge plank and advances your explorer.</span></li>
+          <li><span>Hearts</span><span>Wrong answers cost 1 heart. Lose all 3 hearts and you must restart the stage.</span></li>
+          <li><span>Saved Progress</span><span>Your highest unlocked stage and best score are saved automatically.</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameShell" class="game-shell hidden">
     <header class="game-topbar">
       <div class="game-brand">
         <span class="game-id-badge">G0397</span>
@@ -23,7 +108,7 @@
         <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
         <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
         <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
-        <a href="../index.html" class="gh-btn gh-btn-sm">Main Menu</a>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
       </div>
     </header>
 
@@ -53,7 +138,6 @@
     <main class="game-stage-wrap">
       <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
 
-      <!-- Vocabulary Card Overlay inside Stage -->
       <div id="quizPanel" class="quiz-panel hidden" aria-live="polite">
         <div class="quiz-direction" id="quizDirection">ENGLISH → TAMIL</div>
         <div class="quiz-word" id="quizWord">Water</div>
@@ -65,22 +149,15 @@
         </div>
       </div>
 
-      <div id="menuOverlay" class="game-overlay">
+      <div id="menuOverlay" class="game-overlay hidden">
         <div class="overlay-card">
           <h2>LANGUAGE BRIDGE</h2>
-          <p>
-            Build floating bridges across island rivers by translating common English and Tamil words! Complete 10 vocabulary stages to reach the Golden Island.
-          </p>
-          <ul class="controls-list">
-            <li><span>Select Translation Option</span><span class="key-cap">Mouse Click</span></li>
-            <li><span>Submit Selected Answer</span><span class="key-cap">ENTER</span></li>
-            <li><span>Continue to Next Bridge</span><span class="key-cap">SPACE</span></li>
-          </ul>
+          <p>Build floating bridges across island rivers by translating English and Tamil words!</p>
           <div class="overlay-actions">
             <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Start Adventure</button>
             <button type="button" id="continueSavedBtn" class="gh-btn gh-btn-cyan hidden">Continue Stage</button>
             <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
-            <a href="../index.html" class="gh-btn">Back to Hub</a>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
           </div>
         </div>
       </div>
@@ -107,7 +184,7 @@
           <div class="overlay-actions">
             <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
             <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
-            <button type="button" id="pauseMenuBtn" class="gh-btn">Main Menu</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
           </div>
         </div>
       </div>
@@ -129,7 +206,7 @@
           <div class="overlay-actions">
             <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Stage</button>
             <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
-            <a href="../index.html" class="gh-btn">Main Menu</a>
+            <button type="button" id="endMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
           </div>
         </div>
       </div>
@@ -137,6 +214,6 @@
   </div>
 
   <script src="../shared/common.js"></script>
-  <script src="game.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>

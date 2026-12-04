@@ -355,3 +355,175 @@ button {
     padding: 20px;
   }
 }
+
+/* ---------- Standalone Welcome Page Base Layout ---------- */
+.welcome-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.welcome-page.hidden,
+.game-shell.hidden {
+  display: none !important;
+}
+
+.welcome-topbar {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.welcome-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+}
+
+.welcome-main {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 24px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.welcome-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  color: var(--theme-accent, var(--accent-cyan));
+}
+
+.welcome-title {
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.welcome-desc {
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  max-width: 580px;
+}
+
+.welcome-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.welcome-play-btn {
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 12px;
+  background: var(--theme-grad, linear-gradient(135deg, var(--accent-blue), var(--accent-purple)));
+  color: #ffffff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.welcome-preview {
+  background: rgba(10, 15, 32, 0.78);
+  border: 1px solid var(--theme-border, rgba(0, 240, 255, 0.3));
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+}
+
+.welcome-preview svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.welcome-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.welcome-panel {
+  background: rgba(12, 18, 38, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  backdrop-filter: blur(8px);
+}
+
+.welcome-panel h3 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+  color: var(--theme-accent, var(--accent-cyan));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.welcome-panel p,
+.welcome-panel li {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.welcome-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding: 20px 24px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-footer a {
+  color: var(--theme-accent, var(--accent-cyan));
+  text-decoration: underline;
+}
+
+@media (max-width: 860px) {
+  .welcome-hero {
+    grid-template-columns: 1fr;
+  }
+}
