@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1380 – Orrery Gyroscope | GAMEHUB</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="../shared/common.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G1380</span>
+        <div class="game-title-group">
+          <h1>ORRERY GYROSCOPE</h1>
+          <span>Strategy • Brass Celestial Observatory</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
+        <a href="../index.html" class="gh-btn gh-btn-sm">Main Menu</a>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Level</span>
+        <span class="hud-value" id="hudLevel">1 / 4</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Stability</span>
+        <span class="hud-value" id="hudStability">0 / 2</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Noise Meter</span>
+        <div class="noise-bar"><div id="noiseFill" class="noise-fill"></div></div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Sentry Alert</span>
+        <span class="hud-value" id="hudSentry">CALM</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">01:40</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay">
+        <div class="overlay-card">
+          <h2>ORRERY GYROSCOPE</h2>
+          <p>
+            Stabilize interconnected brass gyroscope platforms against celestial jolts. Time your adjustments around retrograde planetary arms so you don't wake the sound-sensitive sentries!
+          </p>
+          <ul class="controls-list">
+            <li><span>Select Gyroscope</span><span class="key-cap">Mouse Click / E</span></li>
+            <li><span>Adjust Selected Arm</span><span class="key-cap">Left / Right Arrows</span></li>
+            <li><span>Apply Stabilization Pulse</span><span class="key-cap">SPACE</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Enter Observatory</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <a href="../index.html" class="gh-btn">Back to Hub</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>OBSERVATORY MANUAL</h2>
+          <p>Balance every tilting platform into the green zone (within ±5°) and hold steady.</p>
+          <ul class="controls-list">
+            <li><span>Retrograde Arms</span><span>Red planetary arms sweep in reverse — adjusting while they cross a gyro spikes noise!</span></li>
+            <li><span>Sentries</span><span>Guards patrol the central walkway. If Noise hits 100%, they wake and catch you.</span></li>
+            <li><span>External Jolts</span><span>Periodic cosmic tremors tilt platforms off-balance.</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Resume</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>ORRERY PAUSED</h2>
+          <p>Celestial gears halted.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">ORRERY STABILIZED</h2>
+          <p id="endMessage">All celestial platforms aligned silently.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Level</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <a href="../index.html" class="gh-btn">Main Menu</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

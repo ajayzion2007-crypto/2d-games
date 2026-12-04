@@ -1,0 +1,22 @@
+/* G0719 - Cryo Manometer Ice Theme */
+.game-id-badge {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.frost-bar {
+  height: 11px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.frost-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #f59e0b, #ef4444);
+  transition: width 0.08s linear;
+}

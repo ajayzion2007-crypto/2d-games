@@ -1,0 +1,113 @@
+/* G0397 - Language Bridge Island Theme */
+.game-id-badge {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.bridge-bar {
+  height: 11px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.bridge-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  transition: width 0.25s ease;
+}
+
+.quiz-panel {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 92%);
+  background: rgba(10, 18, 36, 0.92);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 16px;
+  padding: 18px 22px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  z-index: 10;
+}
+
+.quiz-panel.hidden {
+  display: none;
+}
+
+.quiz-direction {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #34d399;
+  margin-bottom: 4px;
+}
+
+.quiz-word {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.quiz-opt-btn {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(30, 41, 82, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #f1f5f9;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.16s ease;
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  border-color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.quiz-opt-btn.selected {
+  border-color: #00f0ff;
+  background: rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+}
+
+.quiz-opt-btn.correct {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.35);
+}
+
+.quiz-opt-btn.wrong {
+  border-color: #f43f5e;
+  background: rgba(244, 63, 94, 0.35);
+}
+
+.quiz-feedback {
+  min-height: 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.quiz-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,27 @@
+/* G0538 - Harpoon Chronograph Sky-Dock Theme */
+.game-id-badge {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fda4af;
+}
+
+.beat-bar {
+  position: relative;
+  height: 12px;
+  background: linear-gradient(90deg, rgba(244,63,94,0.35) 0%, rgba(16,185,129,0.55) 40%, rgba(16,185,129,0.55) 60%, rgba(244,63,94,0.35) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.beat-cursor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 8px #fff;
+  left: 50%;
+  transform: translateX(-50%);
+}

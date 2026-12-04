@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0002 – Color Vault | GAMEHUB</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="../shared/common.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G0002</span>
+        <div class="game-title-group">
+          <h1>COLOR VAULT</h1>
+          <span>Puzzle • Neon Security Vault</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="hintBtn" class="gh-btn gh-btn-sm gh-btn-cyan">Hint</button>
+        <button type="button" id="resetPuzzleBtn" class="gh-btn gh-btn-sm">Reset Sequence</button>
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
+        <a href="../index.html" class="gh-btn gh-btn-sm">Main Menu</a>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Vault Level</span>
+        <span class="hud-value" id="hudLevel">1 / 10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Attempts Left</span>
+        <span class="hud-value" id="hudAttempts">5</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">00:45</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Hints Left</span>
+        <span class="hud-value" id="hudHints">3</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay">
+        <div class="overlay-card">
+          <h2>COLOR VAULT</h2>
+          <p>
+            Crack 10 neon security vaults! Match the target color sequence using the vault's keypads — watch out for shifting keys that cycle colors periodically.
+          </p>
+          <ul class="controls-list">
+            <li><span>Select Color Key / Submit</span><span class="key-cap">Mouse Click</span></li>
+            <li><span>Confirm Combination</span><span class="key-cap">ENTER</span></li>
+            <li><span>Remove Last Selection</span><span class="key-cap">BACKSPACE</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Unlock Vaults</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <a href="../index.html" class="gh-btn">Back to Hub</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>VAULT CRACKING GUIDE</h2>
+          <p>Match the target color sequence shown above the vault door before time or attempts run out.</p>
+          <ul class="controls-list">
+            <li><span>Shifting Keys</span><span>Keys with a rotating ring change color every few seconds — time your click!</span></li>
+            <li><span>Confirm</span><span>Press <strong>ENTER</strong> or click <strong>UNLOCK DOOR</strong> once your sequence is full.</span></li>
+            <li><span>Mistakes</span><span>Wrong sequences cost 1 attempt and 4 seconds on the clock.</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Ready</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>VAULT PAUSED</h2>
+          <p>Security timer suspended.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">VAULT UNLOCKED</h2>
+          <p id="endMessage">Sequence verified.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Vault</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <a href="../index.html" class="gh-btn">Main Menu</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

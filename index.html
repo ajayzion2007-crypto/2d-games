@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMEHUB – TEAM T113 | 2D Game Collection</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="shared/common.css" />
+  <link rel="stylesheet" href="shared/hub.css" />
+</head>
+<body>
+  <canvas id="hubBgCanvas" class="hub-bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="hub-wrapper" id="home">
+    <header class="hub-header">
+      <div class="hub-header-inner">
+        <a href="#home" class="hub-brand">
+          <img src="assets/icons/gamehub.svg" alt="GAMEHUB Logo" class="hub-logo" />
+          <div class="hub-brand-text">
+            <h1>GAMEHUB</h1>
+            <p>TEAM T113 – 2D GAME COLLECTION</p>
+          </div>
+        </a>
+        <nav class="hub-nav" aria-label="Main Navigation">
+          <a href="#home" class="active">Home</a>
+          <a href="#games">All Games</a>
+          <a href="#about">About</a>
+          <a href="#team">Team</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hub-hero">
+        <div class="hero-badge">7 Playable HTML5 Canvas Experiences</div>
+        <h2>ENTER THE WORLD OF CHALLENGES</h2>
+        <p>
+          Explore seven unique gaming experiences combining simulation, strategy, puzzles, sports, platforming, education and stealth.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#games" class="gh-btn gh-btn-primary hero-cta">EXPLORE GAMES</a>
+        </div>
+
+        <div class="hub-stats-strip">
+          <div class="hub-stat-card">
+            <strong>07</strong>
+            <span>Independent Games</span>
+          </div>
+          <div class="hub-stat-card">
+            <strong>60 FPS</strong>
+            <span>HTML5 Canvas Engine</span>
+          </div>
+          <div class="hub-stat-card">
+            <strong>100%</strong>
+            <span>Local Browser Playable</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-section" id="recentSection" style="display:none; padding-bottom: 16px;">
+        <div class="section-header">
+          <div>
+            <h3>RECENTLY PLAYED</h3>
+            <p>Jump right back into your latest sessions.</p>
+          </div>
+        </div>
+        <div id="recentGrid" class="recent-grid"></div>
+      </section>
+
+      <section class="hub-section" id="games">
+        <div class="section-header">
+          <div>
+            <h3>ALL GAMES</h3>
+            <p>Select any challenge below to launch its dedicated game arena.</p>
+          </div>
+          <div class="hub-controls">
+            <div class="search-wrap">
+              <input type="search" id="gameSearchInput" class="search-input" placeholder="Search games, ID, or genre..." aria-label="Search games" />
+            </div>
+            <select id="genreFilter" class="genre-select" aria-label="Filter by Genre">
+              <option value="All">All Genres</option>
+              <option value="Simulation">Simulation</option>
+              <option value="Strategy">Strategy</option>
+              <option value="Puzzle">Puzzle</option>
+              <option value="Sports">Sports</option>
+              <option value="Platformer">Platformer</option>
+              <option value="Educational">Educational</option>
+              <option value="Stealth">Stealth</option>
+            </select>
+            <div class="filter-pills" role="group" aria-label="Filter by Difficulty">
+              <button type="button" class="filter-pill active" data-filter="All">All (7)</button>
+              <button type="button" class="filter-pill" data-filter="Easy">Easy</button>
+              <button type="button" class="filter-pill" data-filter="Medium">Medium</button>
+              <button type="button" class="filter-pill" data-filter="Hard">Hard</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="gamesGrid" class="games-grid"></div>
+      </section>
+
+      <section class="hub-section" id="about">
+        <div class="section-header">
+          <div>
+            <h3>ABOUT GAMEHUB</h3>
+            <p>Built from scratch with pure HTML5, CSS3, and Vanilla JavaScript.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="info-panel">
+            <h4>Modular Architecture</h4>
+            <p>Every game lives in its own isolated directory with independent HTML, CSS, and JS files, backed by a lightweight shared audio and storage layer.</p>
+          </article>
+          <article class="info-panel">
+            <h4>Zero Dependencies</h4>
+            <p>No external engines or bloated libraries. All graphics, particle effects, physics, and procedural sound effects run natively in any modern browser.</p>
+          </article>
+          <article class="info-panel">
+            <h4>Persistent Progress</h4>
+            <p>High scores, sound preferences, and Language Bridge vocabulary progress are automatically saved locally in your browser via localStorage.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hub-section" id="team">
+        <div class="section-header">
+          <div>
+            <h3>TEAM T113</h3>
+            <p>Crafted for precision gameplay, distinct art direction, and responsive controls.</p>
+          </div>
+        </div>
+        <div class="info-grid">
+          <article class="info-panel">
+            <h4>Seven Distinct Worlds</h4>
+            <p>From cyclotron laboratories and brass celestial orreries to frozen cryogenic vaults and sky-whale cloud docks, each game delivers a custom visual identity.</p>
+          </article>
+          <article class="info-panel">
+            <h4>Unified Controls &amp; HUD</h4>
+            <p>Every title includes a Main Menu, Instructions, Pause/Resume, Restart, Sound toggle, Level Progression, and Victory/Game-Over screens.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hub-footer">
+      <strong>GAMEHUB – TEAM T113</strong>
+      <p>Seven Games. Seven Challenges. One Gaming Experience.</p>
+    </footer>
+  </div>
+
+  <script src="shared/common.js"></script>
+  <script src="shared/hub.js"></script>
+</body>
+</html>

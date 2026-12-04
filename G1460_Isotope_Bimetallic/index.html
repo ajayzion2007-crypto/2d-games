@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1460 – Isotope Bimetallic | GAMEHUB</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="../shared/common.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G1460</span>
+        <div class="game-title-group">
+          <h1>ISOTOPE BIMETALLIC</h1>
+          <span>Simulation • Cyclotron Thermal Lab</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart (R)</button>
+        <a href="../index.html" class="gh-btn gh-btn-sm">Main Menu</a>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Level</span>
+        <span class="hud-value" id="hudLevel">1 / 5</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Rig Temp</span>
+        <span class="hud-value" id="hudTemp">50°C</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Battery A / B</span>
+        <div class="dual-bat-wrap">
+          <div class="bat-bar"><div id="batAFill" class="bat-fill"></div></div>
+          <div class="bat-bar"><div id="batBFill" class="bat-fill bat-b"></div></div>
+        </div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Latches Tripped</span>
+        <span class="hud-value" id="hudObjectives">0 / 2</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">01:30</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <!-- Main Menu Overlay -->
+      <div id="menuOverlay" class="game-overlay">
+        <div class="overlay-card">
+          <h2>ISOTOPE BIMETALLIC</h2>
+          <p>
+            Pilot the thermal rig inside cyclotron containment rings. Absorb heat or cryo energy, bend bimetallic strips to trip circuit latches at exact temperatures, and dash past decaying particle trails!
+          </p>
+          <ul class="controls-list">
+            <li><span>Move Thermal Rig</span><span class="key-cap">WASD / Arrows</span></li>
+            <li><span>High-Speed Dash (Drains Dual Battery)</span><span class="key-cap">SPACE</span></li>
+            <li><span>Bend Strip / Transfer Thermal Energy</span><span class="key-cap">E</span></li>
+            <li><span>Restart Level</span><span class="key-cap">R</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Start Simulation</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <a href="../index.html" class="gh-btn">Back to Hub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instructions Overlay -->
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>LAB BRIEFING</h2>
+          <p>
+            Each circuit latch requires its bimetallic strip to reach a specific target temperature range (shown above the latch).
+          </p>
+          <ul class="controls-list">
+            <li><span>1. Adjust Rig Temp</span><span>Visit Orange Heat Coils (+) or Blue Cryo Vents (-)</span></li>
+            <li><span>2. Trip Circuit Latch</span><span>Stand near a strip and press <strong>E</strong> to apply your rig's heat</span></li>
+            <li><span>3. Dual-Battery Dash</span><span>Press <strong>SPACE</strong> to dash; Batteries A &amp; B recharge over time</span></li>
+            <li><span>4. Particle Trails</span><span>Dashing leaves decaying isotope barriers — don't get trapped!</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>SIMULATION PAUSED</h2>
+          <p>Cyclotron containment is on standby.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart Level</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End Overlay (Game Over / Victory) -->
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">CONTAINMENT COMPLETE</h2>
+          <p id="endMessage">All bimetallic circuit latches stabilized.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Level</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <a href="../index.html" class="gh-btn">Main Menu</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

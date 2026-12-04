@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0397 – Language Bridge | GAMEHUB</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="../shared/common.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G0397</span>
+        <div class="game-title-group">
+          <h1>LANGUAGE BRIDGE</h1>
+          <span>Educational • English ↔ Tamil Island Adventure</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
+        <a href="../index.html" class="gh-btn gh-btn-sm">Main Menu</a>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Stage</span>
+        <span class="hud-value" id="hudLevel">1 / 10</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Category</span>
+        <span class="hud-value" id="hudCategory">Greetings</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Bridge Built</span>
+        <div class="bridge-bar"><div id="bridgeFill" class="bridge-fill"></div></div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Hearts</span>
+        <span class="hud-value" id="hudHearts">♥♥♥</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <!-- Vocabulary Card Overlay inside Stage -->
+      <div id="quizPanel" class="quiz-panel hidden" aria-live="polite">
+        <div class="quiz-direction" id="quizDirection">ENGLISH → TAMIL</div>
+        <div class="quiz-word" id="quizWord">Water</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-actions">
+          <button type="button" id="submitAnsBtn" class="gh-btn gh-btn-primary gh-btn-sm">Submit (Enter)</button>
+          <button type="button" id="continueBtn" class="gh-btn gh-btn-cyan gh-btn-sm hidden">Continue (Space)</button>
+        </div>
+      </div>
+
+      <div id="menuOverlay" class="game-overlay">
+        <div class="overlay-card">
+          <h2>LANGUAGE BRIDGE</h2>
+          <p>
+            Build floating bridges across island rivers by translating common English and Tamil words! Complete 10 vocabulary stages to reach the Golden Island.
+          </p>
+          <ul class="controls-list">
+            <li><span>Select Translation Option</span><span class="key-cap">Mouse Click</span></li>
+            <li><span>Submit Selected Answer</span><span class="key-cap">ENTER</span></li>
+            <li><span>Continue to Next Bridge</span><span class="key-cap">SPACE</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Start Adventure</button>
+            <button type="button" id="continueSavedBtn" class="gh-btn gh-btn-cyan hidden">Continue Stage</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <a href="../index.html" class="gh-btn">Back to Hub</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>ISLAND GUIDE</h2>
+          <p>Each stage presents 3 vocabulary cards across 10 themed categories.</p>
+          <ul class="controls-list">
+            <li><span>Build the Bridge</span><span>Every correct translation activates a bridge plank and advances your explorer.</span></li>
+            <li><span>Hearts</span><span>Wrong answers cost 1 heart. Lose all 3 hearts and you must restart the stage.</span></li>
+            <li><span>Saved Progress</span><span>Your highest unlocked stage and best score are saved automatically.</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>ADVENTURE PAUSED</h2>
+          <p>Resting on the island shore.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn">Main Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">BRIDGE COMPLETE</h2>
+          <p id="endMessage">You crossed the river!</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Stage</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <a href="../index.html" class="gh-btn">Main Menu</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
